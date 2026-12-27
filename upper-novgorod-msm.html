@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Верхне-Новгородский МСМ</title>
+  <style>
+    :root {
+      --bg1: #8fd4ff;
+      --bg2: #c6ebff;
+      --bg3: #ecf9ff;
+      --glass: rgba(255,255,255,0.28);
+      --glass2: rgba(255,255,255,0.18);
+      --border: rgba(255,255,255,0.36);
+      --text: #14324a;
+      --muted: #4f7188;
+      --accent: #5ec7ff;
+      --mint: #80efd4;
+      --shadow: 0 20px 40px rgba(52, 108, 150, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,0.14) 0 52px, transparent 53px),
+        radial-gradient(circle at 86% 64%, rgba(128,239,212,0.35) 0 190px, transparent 191px),
+        linear-gradient(180deg, var(--bg1), var(--bg2) 48%, var(--bg3));
+    }
+    .frame { width: min(1220px, calc(100vw - 30px)); margin: 24px auto; }
+    .topbar, .panel, .story, .city-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.18));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+    .topbar {
+      border-radius: 28px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 16px; display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.2));
+      border: 1px solid rgba(255,255,255,0.42); font-size: 22px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .subtitle { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .status-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .pill, .tab, .chip {
+      padding: 10px 14px; border-radius: 999px; font-size: 12px;
+      background: rgba(255,255,255,0.3); border: 1px solid rgba(255,255,255,0.34); color: var(--muted);
+    }
+    .tabs { display:flex; gap:10px; margin: 14px 0 16px; flex-wrap:wrap; }
+    .tab.active { color: var(--text); font-weight: 700; background: linear-gradient(180deg, rgba(128,239,212,0.42), rgba(255,255,255,0.24)); }
+    .hero {
+      display:grid; grid-template-columns: 1.35fr 0.9fr; gap: 16px; margin-bottom: 16px;
+    }
+    .city-card {
+      border-radius: 30px; overflow:hidden;
+    }
+    .city-cover {
+      height: 280px;
+      background: center/cover no-repeat url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA7dCHSzgnUIo2zg87deFm7ZCUiuaPPLh9L4bbq9QZsGEWLVL6uIMfjaPJ&s=10'),
+        linear-gradient(135deg, #dff8ff, #96d8ff 50%, #86eed9);
+      position: relative;
+    }
+    .city-cover::after {
+      content: ""; position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(10,30,46,0.02), rgba(10,30,46,0.2));
+    }
+    .city-body { padding: 18px; }
+    .city-title { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+    .city-title h2 { margin:0; font-size: 24px; }
+    .city-text { color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .grid-mini { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:14px; }
+    .mini {
+      background: rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.32); border-radius:18px; padding:12px;
+    }
+    .mini strong { display:block; margin-bottom:6px; font-size:13px; }
+    .story { border-radius: 30px; padding: 18px; }
+    .story h3, .panel h3 { margin: 0 0 10px; }
+    .story p, .story li { color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .story ul { padding-left: 18px; margin: 10px 0 0; }
+    .sections { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+    .panel { border-radius: 30px; padding: 18px; }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .cards { display:grid; gap:14px; }
+    .item {
+      border-radius: 24px; overflow:hidden; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+    }
+    .item-art {
+      height: 160px; background: linear-gradient(135deg, #ddf7ff, #98d8ff 55%, #7deed7);
+      position: relative;
+    }
+    .item-art.clouds::before, .item-art.clouds::after {
+      content:""; position:absolute; background: rgba(255,255,255,0.82); border-radius: 999px;
+    }
+    .item-art.clouds::before { width: 180px; height: 54px; left: 26px; top: 84px; }
+    .item-art.clouds::after { width: 220px; height: 64px; right: 24px; top: 56px; }
+    .item-art.cafe::before { content:"☕"; position:absolute; inset:0; display:grid; place-items:center; font-size:62px; }
+    .item-art.police::before { content:"🛡️"; position:absolute; inset:0; display:grid; place-items:center; font-size:58px; }
+    .item-art.residence::before { content:"☁️"; position:absolute; inset:0; display:grid; place-items:center; font-size:60px; }
+    .item-body { padding: 14px; }
+    .iconline { display:flex; align-items:center; gap:8px; font-weight:700; margin-bottom:8px; }
+    .desc { color: var(--muted); font-size: 13px; line-height: 1.55; margin-bottom:10px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .chip { padding: 5px 8px; font-size: 11px; }
+    .meta { font-size: 12px; color: #617f93; }
+    .obj {
+      border-radius: 22px; padding: 14px; background: rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28);
+    }
+    .obj-title { font-weight:700; margin-bottom:8px; }
+    .footer-note {
+      margin-top: 16px; padding: 16px 18px; border-radius: 24px;
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .sections { grid-template-columns: 1fr; }
+      .grid-mini { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">☁️</div>
+        <div>
+          <h1>ВЕРХНЕ-НОВГОРОДСКИЙ МСМ</h1>
+          <div class="subtitle">Оперативный терминал v6.2.0 · Город в облаках · После Раскола</div>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="pill">☀️ ясный сектор</div>
+        <div class="pill">🟢 все небесные узлы активны</div>
+        <div class="pill">допуск: облачный совет</div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <div class="tab active">город</div>
+      <div class="tab">локации</div>
+      <div class="tab">объекты</div>
+      <div class="tab">связь</div>
+    </div>
+
+    <section class="hero">
+      <article class="city-card">
+        <div class="city-cover"></div>
+        <div class="city-body">
+          <div class="city-title">
+            <div>
+              <h2>Верхний Новгород</h2>
+              <div class="subtitle">Столица региона · Летающий город-корабль неизвестного происхождения</div>
+            </div>
+            <div class="pill">20 000 жителей</div>
+          </div>
+          <p class="city-text">
+            Верхний Новгород — огромный по меркам эпохи после Раскола населённый пункт, дрейфующий в космосе как самостоятельный корабль. Это очень хороший и хорошо организованный город, где расположены резиденция Сверх-Облочности, торговые ярусы, облачная полиция и ключевые узлы связи всего региона.
+          </p>
+          <div class="chips">
+            <div class="chip">#город-в-облаках</div>
+            <div class="chip">#столица-региона</div>
+            <div class="chip">#неизвестное-происхождение</div>
+            <div class="chip">#после-раскола</div>
+          </div>
+          <div class="grid-mini">
+            <div class="mini"><strong>Площадь</strong><span class="city-text">20 км² активного жилого и технического слоя</span></div>
+            <div class="mini"><strong>Экономика</strong><span class="city-text">Воздух, кофе, композиты, ремонт платформ, архивная торговля</span></div>
+            <div class="mini"><strong>Управление</strong><span class="city-text">Мэр Сверх-Облочность и Облачный совет</span></div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="story">
+        <h3>Ключевая сводка</h3>
+        <p><strong>Сверх-Облочность</strong> — мэр Верхнего Новгорода, огромный накачанный лидер выживших, продвигающий дисциплину, высотную выдержку и фирменный мивинг как элемент образа власти.</p>
+        <p>Нижегородский МСМ пытается связаться с другими узлами выживших. Они фиксируют старые серверы в Мытищах, но стабильный канал связи так и не открыт.</p>
+        <ul>
+          <li>Город летает как полноценный корабль, а не просто висит на месте.</li>
+          <li>Происхождение технологии корпуса и двигателей неизвестно.</li>
+          <li>Облачная полиция удерживает внутренний порядок и безопасность стыковок.</li>
+          <li>Самая известная торговая точка — магазин «Возду-Хан» с вкусным кофе и пенкой.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="sections">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>ЛОКАЦИИ</h3>
+          <div class="pill">4 активные записи</div>
+        </div>
+        <div class="cards">
+          <div class="item">
+            <div class="item-art clouds" style="background-image: linear-gradient(135deg, rgba(223,247,255,0.15), rgba(142,215,255,0.08)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA7dCHSzgnUIo2zg87deFm7ZCUiuaPPLh9L4bbq9QZsGEWLVL6uIMfjaPJ&s=10'); background-size: cover; background-position: center;"></div>
+            <div class="item-body">
+              <div class="iconline">🏙️ Верхний Новгород — столица региона</div>
+              <div class="desc">Главный городской слой, где живёт большая часть населения, работают торговые ярусы и находятся административные линии управления всем обломком.</div>
+              <div class="chips"><span class="chip">#столица</span><span class="chip">#20к-жителей</span><span class="chip">#город-корабль</span></div>
+              <div class="meta">Центральный административный слой · Главный узел снабжения</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="item-art residence"></div>
+            <div class="item-body">
+              <div class="iconline">☁️ Резиденция Сверх-Облочности</div>
+              <div class="desc">Закрытая управленческая зона, откуда мэр координирует политику выживания, безопасность и внешние переговорные сигналы.</div>
+              <div class="chips"><span class="chip">#мэр</span><span class="chip">#резиденция</span><span class="chip">#облачный-совет</span></div>
+              <div class="meta">Верхний шпиль · Охраняемый сектор власти</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="item-art cafe"></div>
+            <div class="item-body">
+              <div class="iconline">☕ Магазин «Возду-Хан»</div>
+              <div class="desc">Популярная торговая точка с очень вкусным кофе с пенкой. Здесь же продают бытовые фильтры, дорожные наборы, высотные маски и мелкую электронику.</div>
+              <div class="chips"><span class="chip">#кофе</span><span class="chip">#торговля</span><span class="chip">#место-встреч</span></div>
+              <div class="meta">Торговая дуга центрального слоя · Любимое место пилотов и связистов</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="item-art police"></div>
+            <div class="item-body">
+              <div class="iconline">🛡️ Управление Облачной полиции</div>
+              <div class="desc">Патрульная и охранная структура, отвечающая за порядок в жилых отсеках, на мостах и стыковочных площадках.</div>
+              <div class="chips"><span class="chip">#полиция</span><span class="chip">#патруль</span><span class="chip">#безопасность</span></div>
+              <div class="meta">Северный контур столицы · Командный пункт дежурных звеньев</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>ОБЪЕКТЫ</h3>
+          <div class="pill">4 системные записи</div>
+        </div>
+        <div class="cards">
+          <div class="obj">
+            <div class="obj-title">🚀 Небесные маршевые двигатели</div>
+            <div class="desc">Именно они позволяют всему городу летать в космосе как кораблю. Технология не до конца понятна и считается одной из главных тайн региона.</div>
+            <div class="chips"><span class="chip">#тяга</span><span class="chip">#неизвестная-технология</span><span class="chip">#космос</span></div>
+          </div>
+          <div class="obj">
+            <div class="obj-title">📡 Архивная антенна дальнего поиска</div>
+            <div class="desc">Служит для попыток установить связь с другими МСМ. Фиксирует старые серверы в Мытищах, но не может пробить стабильный канал.</div>
+            <div class="chips"><span class="chip">#связь</span><span class="chip">#мытищи</span><span class="chip">#серверы</span></div>
+          </div>
+          <div class="obj">
+            <div class="obj-title">🫧 Пенный кофейный модуль</div>
+            <div class="desc">Фирменное устройство магазина «Возду-Хан», поддерживающее плотную вкусную пенку даже при нестабильной гравитации.</div>
+            <div class="chips"><span class="chip">#кофе</span><span class="chip">#быт</span><span class="chip">#торговля</span></div>
+          </div>
+          <div class="obj">
+            <div class="obj-title">🎖️ Жетон Облачной полиции</div>
+            <div class="desc">Служебный идентификатор патрульных, используемый для доступа к запорным узлам, шлюзам и внутренним маршрутам.</div>
+            <div class="chips"><span class="chip">#допуск</span><span class="chip">#охрана</span><span class="chip">#полиция</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      JSON-структура проекта вынесена отдельно в файл <strong>upper-novgorod-data.json</strong>. При желании следующим сообщением я могу сделать версию, где HTML автоматически читает этот JSON и рендерит карточки через JavaScript.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Верхне-Новгородский МСМ</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">☁️</div>
+        <div>
+          <h1 id="title">Верхне-Новгородский МСМ</h1>
+          <div class="subtitle" id="subtitle">Архивный терминал</div>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="pill">☀️ ясный сектор</div>
+        <div class="pill">🟢 все небесные узлы активны</div>
+        <div class="pill">допуск: облачный совет</div>
+      </div>
+    </header>
+
+    <section class="hero" id="hero"></section>
+
+    <section class="content">
+      <aside class="panel">
+        <div class="tabs">
+          <div class="tab active" data-tab="locations">Локации</div>
+          <div class="tab" data-tab="entities">Сущности</div>
+          <div class="tab" data-tab="objects">Объекты</div>
+          <div class="tab" data-tab="act1">ACT1</div>
+        </div>
+        <h3>Выбор статьи</h3>
+        <div class="list" id="list"></div>
+      </aside>
+
+      <main class="panel" id="article">
+        <div class="empty">Загрузка статьи...</div>
+      </main>
+    </section>
+  </div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/act1-data.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
